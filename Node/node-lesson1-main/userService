@@ -1,0 +1,24 @@
+const { User } = require('./users');
+
+let arr = [];
+
+const ById = (id) => {
+    return arr.find(user => user.id === id) || null;
+};
+
+const print = () => {
+    console.log(arr);
+};
+
+const add = (tz, userName, preBook) => {
+    const newUser = new User(tz, userName, preBook);
+    arr.push(newUser);
+};
+
+const deleteUser = (id) => {
+    arr = arr.filter(user => user.id !== id);
+};
+
+
+
+module.exports = { ById, deleteUser, add, print };
